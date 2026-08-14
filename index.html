@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .one{
+            background-color: red;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="a"> </div>
+    <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@8.0.4/babel.min.js"></script>
+
+    <script type="text/babel">
+
+        // component 1
+        // const name = "harish"
+        // const element = (
+        //     <>
+        //         <h1>hello{name}</h1>
+        //         <h2>hello h2 {2 ** 5}</h2>
+        //     </>
+        // )
+        // const head = <h1> heading 2</h1>
+
+
+        // component 
+
+        // function Mogesh() {
+        //     return (
+        //         <>
+        //             <h1>Hello Mogesh</h1>
+        //             <p>My age is 18</p>
+        //         </>
+        //     )
+        // }
+
+
+
+        //props
+        function Students(  { name , age  }  ) {
+
+            // console.log(props);
+            // console.log(props.name);
+            // console.log(props.age);
+            // console.log(name,age);
+            
+            
+            function handleClick( ) {
+                console.log("clicked");
+            }
+
+            function handleChange( e ) {
+                console.log("changed");
+                console.log(e);
+                console.log(e.target);
+                console.log(e.target.value);
+            }
+            return (
+                <>
+                    <h1 className="one">Hello { name } </h1>
+                    <p 
+                        style=
+                        {
+                         { 
+                            color:"yellow"
+                        }
+                    }
+                    >My age is {age } </p>
+                    <img src="" alt="" />
+                    <input type="text" onChange = { handleChange} />
+                    <button onClick={  handleClick }>Click Me</button>
+                </>
+            )
+        }
+
+        function App() {
+            return (
+                <>
+                    <Students  name="Harish"  age="23"  />
+                     <Students name="Mogesh" age="18" />
+                      <Students name="balaji" age="22" />
+                       <Students name="Aziz" age="23" />
+                        <Students name="Sakthi" age="23" />
+                </>
+
+            )
+        }
+
+
+
+        const root = document.getElementById("a")
+        const react = ReactDOM.createRoot(root)
+        react.render(
+            <App />    
+    )
+
+    //reserved 
+
+// const class name {
+//     constructor(parameters) {
+        
+//     }
+// }
+
+//un rserved
+
+// const emc
+
+
+    </script>
+</body>
+
+</html>
