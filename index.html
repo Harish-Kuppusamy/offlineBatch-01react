@@ -20,40 +20,30 @@
     <script src="https://unpkg.com/@babel/standalone@8.0.4/babel.min.js"></script>
 
     <script type="text/babel">
-
         // component 1
-        // const name = "harish"
-        // const element = (
-        //     <>
-        //         <h1>hello{name}</h1>
-        //         <h2>hello h2 {2 ** 5}</h2>
-        //     </>
-        // )
-        // const head = <h1> heading 2</h1>
+        const name = "harish"
+        const element = (
+            <>
+                <h1>hello{name}</h1>
+                <h2>hello h2 {2 ** 5}</h2>
+            </>
+        )
+        const head = <h1> heading 2</h1>
 
 
         // component 
 
-        // function Mogesh() {
-        //     return (
-        //         <>
-        //             <h1>Hello Mogesh</h1>
-        //             <p>My age is 18</p>
-        //         </>
-        //     )
-        // }
-
-
-
+        function Mogesh() {
+            return (
+                <>
+                    <h1>Hello Mogesh</h1>
+                    <p>My age is 18</p>
+                </>
+            )
+        }
         //props
-        function Students(  { name , age  }  ) {
-
-            // console.log(props);
-            // console.log(props.name);
-            // console.log(props.age);
-            // console.log(name,age);
-            
-            
+        function Students(  { name , age, a, b  }  ) {
+            //getting the state props from the parent comp
             function handleClick( ) {
                 console.log("clicked");
             }
@@ -63,6 +53,16 @@
                 console.log(e);
                 console.log(e.target);
                 console.log(e.target.value);
+            }
+            function handleIncrease( ) {
+                    b( j =>(
+                         {
+                            ...j,
+                            "color": "yellow"
+                        }
+                    ))
+               console.log(a);
+               
             }
             return (
                 <>
@@ -78,30 +78,34 @@
                     <img src="" alt="" />
                     <input type="text" onChange = { handleChange} />
                     <button onClick={  handleClick }>Click Me</button>
+                    <button onClick={handleIncrease}>Add{a.name} </button>
+                    
                 </>
             )
         }
-
+        function Students2( {a,b}) {
+            return(
+            <h1>hello{a.name}</h1>
+            )
+        }
         function App() {
+            //level up state 
+              const [array, setArray] = React.useState(
+                {
+                    name: "harish",
+                    age: 22,
+                }
+            )
             return (
                 <>
-                    <Students  name="Harish"  age="23"  />
-                     <Students name="Mogesh" age="18" />
-                      <Students name="balaji" age="22" />
-                       <Students name="Aziz" age="23" />
-                        <Students name="Sakthi" age="23" />
+                    <Students  name="Harish"  age="23" a={array} b={setArray} />
+                       <Students2 a={array} b={setArray} />
                 </>
-
             )
         }
-
-
-
         const root = document.getElementById("a")
         const react = ReactDOM.createRoot(root)
-        react.render(
-            <App />    
-    )
+        react.render( <App />    )
 
     //reserved 
 
@@ -114,9 +118,6 @@
 //un rserved
 
 // const emc
-
-
-    </script>
+</script>
 </body>
-
 </html>

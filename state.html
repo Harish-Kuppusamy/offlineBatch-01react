@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="a"> </div>
+    <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@8.0.4/babel.min.js"></script>
+    <script type="text/babel">
+        function App() {
+            //  use State 
+            const [count, setCount] = React.useState(
+                [
+                    {
+                        name: "harish",
+                        age: 22
+                    }
+                ]
+            )
+            // State Change 
+            function handleClick() {
+                setCount(
+                    // previous value 
+                    j => (
+                        [
+                            ...j,
+                            {
+                                name: "hello",
+                                age: 999
+                            }
+                        ]
+                    )
+
+                )
+                // console.log(count);
+            }
+            // use Effect 
+
+            React.useEffect(() => {
+                console.log("without dependency array");
+
+            })
+            // use Effect  with deps array
+            React.useEffect(() => {
+                const a = React.useRef(0)
+
+            }, [])
+            // use Effect with deps array [ state values]
+
+            React.useEffect(() => {
+                console.log("state with array");
+
+            }, [count])
+
+            //use Ref
+            const a = React.useRef(null)
+            function zxc() {
+                console.log(a);
+                console.log(a.current);
+                console.log(a.current.tagName);
+                console.log(a.current.textContent);
+
+            }
+            return (
+                <>
+                    <h1 ref={a}>hello</h1>
+                    <button onClick={zxc}>click</button>
+                    <button onClick = {handleClick}>State</button>
+                </>
+            )
+        }
+        const root = document.getElementById("a")
+        const react = ReactDOM.createRoot(root)
+        react.render(
+            <App />
+        )
+    </script>
+</body>
+
+</html>
